@@ -49,7 +49,7 @@ function PhotoDeck() {
                   onDragEnd={isTop ? onDragEnd : undefined}
                   whileDrag={{ rotate: 0, scale: 1.03 }}
                 >
-                  <img src={p.src} alt={p.alt} draggable={false} className="h-full w-full rounded-2xl border-2 border-ink object-cover" />
+                  <img src={p.src} alt={p.alt} draggable={false} className="h-full w-full rounded-md border border-ink/15 object-cover" />
                 </motion.figure>
               )
             })}
@@ -57,13 +57,13 @@ function PhotoDeck() {
       </div>
 
       <div className="mt-8 flex items-center gap-3 print:[&>button]:invisible">
-        <button onClick={prev} aria-label="Previous photo" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-paper text-xl shadow-pop-sm transition-transform hover:-translate-y-0.5 active:translate-y-0.5">
+        <button onClick={prev} aria-label="Previous photo" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ink/15 bg-paper text-xl shadow-pop-sm transition-transform hover:-translate-y-0.5 active:translate-y-0.5">
           ←
         </button>
         <p className="flex-1 text-center text-sm font-medium text-ink-soft" aria-live="polite">
           {top.caption}
         </p>
-        <button onClick={next} aria-label="Next photo" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-pink text-xl shadow-pop-sm transition-transform hover:-translate-y-0.5 active:translate-y-0.5">
+        <button onClick={next} aria-label="Next photo" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ink/15 bg-rose text-xl shadow-pop-sm transition-transform hover:-translate-y-0.5 active:translate-y-0.5">
           →
         </button>
       </div>
@@ -75,7 +75,7 @@ function PhotoDeck() {
 export default function About() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-5 py-24">
-      <SectionTitle index="01" label="about" title={<>A little <span className="text-pink">about me</span></>} />
+      <SectionTitle index="01" label="about" title={<>A little <span className="flourish text-mauve">about me</span></>} />
 
       <div className="grid items-start gap-12 md:grid-cols-[0.9fr_1.1fr]">
         <motion.div
@@ -86,15 +86,15 @@ export default function About() {
           className="relative mx-auto w-full max-w-sm"
         >
           {/* tape */}
-          <span aria-hidden className="absolute -top-4 left-1/2 z-10 h-8 w-28 -translate-x-1/2 rotate-3 bg-yellow/80 shadow-sm" />
+          <span aria-hidden className="absolute -top-4 left-1/2 z-10 h-8 w-28 -translate-x-1/2 rotate-3 bg-petal/80 shadow-sm" />
           <div className="card relative p-3 pb-12 shadow-pop-lg">
             <img
               src={img('rome.jpg')}
               alt="Julia in Rome with the Colosseum behind her"
               loading="lazy"
-              className="aspect-[4/5] w-full rounded-2xl object-cover object-[50%_45%]"
+              className="aspect-[4/5] w-full rounded-md object-cover object-[50%_45%]"
             />
-            <p className="absolute bottom-3 left-0 w-full text-center font-display text-lg font-bold">Rome, Italy 🇮🇹</p>
+            <p className="flourish absolute bottom-3 left-0 w-full text-center text-xl">Rome, Italy 🇮🇹</p>
           </div>
         </motion.div>
 
@@ -118,7 +118,7 @@ export default function About() {
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 + i * 0.08, type: 'spring', stiffness: 300, damping: 15 }}
                 whileHover={{ rotate: i % 2 ? 4 : -4, scale: 1.06 }}
-                className={`pill px-4 py-2 text-base shadow-pop-sm ${['bg-blush', 'bg-yellow', 'bg-mint', 'bg-paper'][i % 4]}`}
+                className={`pill px-4 py-2 text-base shadow-pop-sm ${['bg-blush', 'bg-petal', 'bg-stone', 'bg-paper'][i % 4]}`}
               >
                 <span aria-hidden>{f.emoji}</span> {f.label}
               </motion.li>
@@ -128,7 +128,7 @@ export default function About() {
       </div>
 
       <div className="mt-24 print:mt-12 print:break-before-page print:break-inside-avoid">
-        <h3 className="mb-10 text-center font-display text-3xl font-extrabold sm:text-4xl">
+        <h3 className="headline mb-10 text-center text-4xl sm:text-5xl">
           When I'm not coding <span className="inline-block animate-wiggle">📸</span>
         </h3>
         <PhotoDeck />

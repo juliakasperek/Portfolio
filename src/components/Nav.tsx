@@ -27,9 +27,9 @@ export default function Nav() {
 
   return (
     <header className="print:hidden fixed inset-x-0 top-0 z-50 px-4 pt-4">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border-[3px] border-ink bg-paper/90 py-2 pr-2 pl-3 shadow-pop backdrop-blur">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-ink/15 bg-paper/90 py-2 pr-2 pl-3 shadow-pop backdrop-blur">
         <a href="#home" className="group flex items-center gap-2" onClick={() => setOpen(false)}>
-          <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-pink font-mono text-sm font-bold transition-transform group-hover:rotate-12">
+          <span className="grid h-10 w-10 place-items-center rounded-full border border-ink/15 bg-rose font-mono text-sm font-bold transition-transform group-hover:rotate-12">
             JK
           </span>
           <span className="hidden font-display text-lg font-bold sm:inline">Julia Kasperek</span>
@@ -45,7 +45,7 @@ export default function Nav() {
                 {active === l.id && (
                   <motion.span
                     layoutId="nav-pill"
-                    className="absolute inset-0 -z-10 rounded-full border-2 border-ink bg-yellow"
+                    className="absolute inset-0 -z-10 rounded-full border border-ink/15 bg-petal"
                     transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                   />
                 )}
@@ -56,11 +56,11 @@ export default function Nav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <a href="#contact" className="hidden rounded-full border-2 border-ink bg-ink px-5 py-2 font-semibold text-cream transition-colors hover:bg-pink hover:text-ink sm:inline-block">
+          <a href="#contact" className="hidden rounded-full border border-ink/15 bg-ink px-5 py-2 font-semibold text-cream transition-colors hover:bg-rose hover:text-ink sm:inline-block">
             Say hi 👋
           </a>
           <button
-            className="grid h-11 w-11 place-items-center rounded-full border-2 border-ink bg-yellow md:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-ink/15 bg-petal md:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             onClick={() => setOpen((o) => !o)}
@@ -87,7 +87,7 @@ export default function Nav() {
                 <a
                   href={`#${l.id}`}
                   onClick={() => setOpen(false)}
-                  className={`block rounded-2xl px-4 py-3 font-display text-2xl font-bold ${active === l.id ? 'bg-yellow' : ''}`}
+                  className={`block rounded-md px-4 py-3 font-display text-2xl font-bold ${active === l.id ? 'bg-petal' : ''}`}
                 >
                   {l.label}
                 </a>

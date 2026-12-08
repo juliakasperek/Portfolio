@@ -170,7 +170,7 @@ export type Project = {
   link?: string
   // shown instead of a GitHub link when the code can't be shared
   note?: string
-  color: 'pink' | 'yellow' | 'blue' | 'mint'
+  color: 'rose' | 'petal' | 'mauve' | 'stone'
   emoji: string
 }
 
@@ -181,7 +181,7 @@ export const projects: Project[] = [
     blurb: 'Real-time auction platform that runs the same bidding API on Redis or PostgreSQL, to compare speed, correctness and crash recovery under load. I built the Redis Streams worker that archives bids into SQL.',
     tags: ['Redis', 'PostgreSQL', 'FastAPI', 'React', 'Docker'],
     note: 'Team project · private repo',
-    color: 'mint',
+    color: 'stone',
     emoji: '🔨',
   },
   {
@@ -190,7 +190,7 @@ export const projects: Project[] = [
     blurb: 'Rebuilding the public website for the Canadian College of Technology and Business (CCTB) as part of my IT internship: a fresh, modern, mobile-friendly site built page by page with React, TypeScript and Lovable.',
     tags: ['React', 'TypeScript', 'Tailwind', 'Lovable'],
     note: 'Work project · private for now',
-    color: 'blue',
+    color: 'mauve',
     emoji: '🏫',
   },
   {
@@ -198,7 +198,7 @@ export const projects: Project[] = [
     when: '2026',
     blurb: 'Full-stack web app for logging gym workouts and cardio. Daily and weekly stats, an interactive calendar, and a weekly schedule planner.',
     tags: ['Python', 'Flask', 'MySQL', 'JavaScript'],
-    color: 'pink',
+    color: 'rose',
     emoji: '🏋️‍♀️',
   },
   {
@@ -207,7 +207,7 @@ export const projects: Project[] = [
     blurb: 'A Wheel of Fortune–inspired word puzzle game in C++ and Qt, with adjustable difficulty, automated scoring logic, and a fully responsive GUI.',
     tags: ['C++', 'Qt', 'OOP', 'Git'],
     link: 'https://github.com/juliakasperek/Spin-Solve',
-    color: 'yellow',
+    color: 'petal',
     emoji: '🎡',
   },
 ]

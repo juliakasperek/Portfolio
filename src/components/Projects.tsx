@@ -3,16 +3,16 @@ import { projects, type Project } from '../data'
 import SectionTitle from './SectionTitle'
 
 const bg: Record<Project['color'], string> = {
-  pink: 'bg-pink',
-  yellow: 'bg-yellow',
-  blue: 'bg-blue',
-  mint: 'bg-mint',
+  rose: 'bg-rose',
+  petal: 'bg-petal',
+  mauve: 'bg-mauve',
+  stone: 'bg-stone',
 }
 
 export default function Projects() {
   return (
     <section id="projects" className="mx-auto max-w-6xl px-5 py-24">
-      <SectionTitle index="04" label="projects" accent="mint" title={<>Stuff I've <span className="text-blue">built</span></>} />
+      <SectionTitle index="04" label="projects" accent="stone" title={<>Stuff I've <span className="flourish text-mauve">built</span></>} />
 
       <div className="grid gap-8 sm:grid-cols-2">
         {projects.map((p, i) => (
@@ -25,18 +25,18 @@ export default function Projects() {
             whileHover={{ y: -8, rotate: i % 2 ? 1.2 : -1.2 }}
             className="card group flex flex-col overflow-hidden"
           >
-            <div className={`relative flex h-40 items-center justify-between overflow-hidden border-b-[3px] border-ink px-6 ${bg[p.color]}`}>
+            <div className={`relative flex h-40 items-center justify-between overflow-hidden border-b border-ink/10 px-6 ${bg[p.color]}`}>
               <span className="font-mono text-sm font-bold">{p.when}</span>
               <span aria-hidden className="text-7xl transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-12">
                 {p.emoji}
               </span>
               {/* decorative rings */}
-              <span aria-hidden className="absolute -bottom-16 -left-10 h-40 w-40 rounded-full border-[3px] border-ink/20" />
-              <span aria-hidden className="absolute -top-12 left-1/3 h-24 w-24 rounded-full border-[3px] border-ink/20" />
+              <span aria-hidden className="absolute -bottom-16 -left-10 h-40 w-40 rounded-full border border-ink/15/20" />
+              <span aria-hidden className="absolute -top-12 left-1/3 h-24 w-24 rounded-full border border-ink/15/20" />
             </div>
 
             <div className="flex flex-1 flex-col p-6">
-              <h3 className="font-display text-3xl font-extrabold">{p.name}</h3>
+              <h3 className="headline text-3xl">{p.name}</h3>
               <p className="mt-3 flex-1 leading-relaxed text-ink-soft">{p.blurb}</p>
               <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">
                 {p.tags.map((t) => (
@@ -46,7 +46,7 @@ export default function Projects() {
                 ))}
               </ul>
               {p.link ? (
-                <a href={p.link} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 self-start font-display text-lg font-bold underline decoration-pink decoration-4 underline-offset-4 hover:decoration-ink">
+                <a href={p.link} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 self-start font-display text-lg font-bold underline decoration-rose decoration-4 underline-offset-4 hover:decoration-ink">
                   View on GitHub <span aria-hidden className="transition-transform group-hover:translate-x-1">↗</span>
                 </a>
               ) : (
