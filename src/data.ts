@@ -34,7 +34,8 @@ export const photos: Photo[] = [
   { src: img('soccer.jpg'), alt: 'Julia with her soccer team', caption: 'Staying active and competitive with my soccer team' },
   { src: img('travel.jpg'), alt: 'Collage of travel photos', caption: 'My own shots · New York, Mexico, Poland, Italy, Nova Scotia & Vatican City' },
   { src: img('yoga.jpg'), alt: 'Yoga club at Western', caption: 'Finding balance with my club at Western' },
-  { src: img('running.jpg'), alt: 'Julia running', caption: 'Pushing my limits one run at a time' },
+  { src: img('half-marathon.jpg'), alt: 'Julia cheering mid-run with friends', caption: 'Training for a half marathon' },
+  { src: img('sfp.jpg'), alt: "Julia and Students Fight Parkinson's members holding photo frames at the 5 km walk/run", caption: "Our 5 km walk/run with Students Fight Parkinson's" },
 ]
 
 export type Education = {
