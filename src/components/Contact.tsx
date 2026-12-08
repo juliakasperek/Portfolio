@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { motion } from 'motion/react'
-import { img, profile } from '../data'
+import { profile } from '../data'
+import SectionTitle from './SectionTitle'
 
 const year = new Date().getFullYear()
 
@@ -18,62 +19,51 @@ export default function Contact() {
   }
 
   const links = [
-    { label: 'LinkedIn', handle: profile.linkedinHandle, href: profile.linkedin, color: 'border-cream/30 text-cream' },
-    { label: 'GitHub', handle: profile.githubHandle, href: profile.github, color: 'border-cream/30 text-cream' },
+    { label: 'LinkedIn', href: profile.linkedin, text: `@${profile.linkedinHandle}` },
+    { label: 'GitHub', href: profile.github, text: `@${profile.githubHandle}` },
   ]
 
   return (
     <section id="contact" className="mx-auto max-w-6xl px-5 pt-24 pb-10">
+      <SectionTitle index="06" label="contact" title={<>Get in <span className="flourish text-mauve">touch</span></>} />
+
       <motion.div
-        initial={{ opacity: 0, y: 60, rotate: -2 }}
-        whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-80px' }}
-        transition={{ type: 'spring', stiffness: 90, damping: 15 }}
-        className="card relative overflow-hidden border-0 bg-ink p-8 text-cream shadow-pop-lg sm:p-14"
+        transition={{ type: 'spring', stiffness: 100, damping: 18 }}
+        className="max-w-2xl"
       >
-        {/* black-and-white photo on a rose panel */}
-        <div aria-hidden className="absolute top-0 right-0 hidden h-full w-1/4 overflow-hidden bg-rose md:block">
-          <img src={img('running.jpg')} alt="" loading="lazy" className="h-full w-full object-cover opacity-80 mix-blend-multiply grayscale" />
-        </div>
+        <p className="text-lg leading-relaxed text-ink-soft">
+          I'm open to internship and co-op opportunities. The best way to reach me is by email.
+        </p>
 
-        <div className="relative max-w-2xl md:max-w-[70%]">
-          <span className="text-xs font-semibold tracking-[0.32em] text-rose uppercase">06 — contact</span>
-          <h2 className="headline mt-5 text-6xl text-rose sm:text-8xl">
-            Let's work together <span className="flourish text-cream">&amp; build something great.</span>
-          </h2>
-          <p className="mt-8 max-w-xl text-lg text-cream/80">
-            I'm open to internship and co-op opportunities. Whether you have a role in mind, a question, or just want to say hi — my inbox is open.
-          </p>
-
-          <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-            <a href={`mailto:${profile.email}`} className="btn border-rose bg-rose text-ink hover:border-cream hover:bg-cream">
-              ✉️ Email me
-            </a>
-            <button onClick={copy} className="btn border-cream/40 font-sans text-cream normal-case tracking-normal hover:bg-cream hover:text-ink">
-              {copied ? '✓ Copied!' : profile.email}
-            </button>
-          </div>
-
-          <ul className="mt-8 flex flex-wrap gap-3">
-            {links.map((l) => (
-              <li key={l.label}>
-                <a
-                  href={l.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`pill px-4 py-2 transition-colors hover:border-rose hover:text-rose ${l.color}`}
-                >
-                  {l.label} <span className="font-mono text-sm opacity-80">@{l.handle}</span> ↗
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {/* simple list: email, LinkedIn, GitHub */}
+        <ul className="mt-8 divide-y divide-ink/10 border-y border-ink/10">
+          <li className="flex flex-wrap items-baseline justify-between gap-2 py-4">
+            <span className="text-xs font-semibold tracking-[0.25em] text-ink-soft uppercase">Email</span>
+            <span className="flex items-baseline gap-4">
+              <a href={`mailto:${profile.email}`} className="text-lg font-medium underline decoration-rose decoration-2 underline-offset-4 hover:text-mauve">
+                {profile.email}
+              </a>
+              <button onClick={copy} className="text-xs font-semibold tracking-[0.2em] text-ink-soft uppercase hover:text-mauve">
+                {copied ? 'Copied ✓' : 'Copy'}
+              </button>
+            </span>
+          </li>
+          {links.map((l) => (
+            <li key={l.label} className="flex flex-wrap items-baseline justify-between gap-2 py-4">
+              <span className="text-xs font-semibold tracking-[0.25em] text-ink-soft uppercase">{l.label}</span>
+              <a href={l.href} target="_blank" rel="noreferrer" className="text-lg font-medium underline decoration-rose decoration-2 underline-offset-4 hover:text-mauve">
+                {l.text} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
       </motion.div>
 
-      <footer className="mt-12 flex flex-col items-center justify-between gap-3 text-xs tracking-[0.2em] text-ink-soft uppercase sm:flex-row">
+      <footer className="mt-20 flex flex-col items-center justify-between gap-3 text-xs tracking-[0.2em] text-ink-soft uppercase sm:flex-row">
         <p>© {year} Julia Kasperek</p>
-        <p>Built with React, TypeScript & a lot of pink 💖</p>
         <a href="#home" className="font-bold text-ink underline decoration-rose decoration-2 underline-offset-4">
           Back to top ↑
         </a>
