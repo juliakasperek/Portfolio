@@ -49,7 +49,7 @@ export const education: Education[] = [
   {
     school: 'Western University',
     detail: 'Honours Specialization in Computer Science · Minor in Software Engineering',
-    when: '2023 – Present',
+    when: '2023 – Apr 2027 (expected)',
     where: 'London, ON',
     note: 'Data Structures & Algorithms, Operating Systems, Database Management Systems, Networking, Requirements & Analysis, Software Design & Construction',
   },
@@ -168,17 +168,36 @@ export type Project = {
   blurb: string
   tags: string[]
   link?: string
+  // shown instead of a GitHub link when the code can't be shared
+  note?: string
   color: 'pink' | 'yellow' | 'blue' | 'mint'
   emoji: string
 }
 
 export const projects: Project[] = [
   {
+    name: 'AuctionLab',
+    when: 'Fall 2026',
+    blurb: 'Real-time auction platform that runs the same bidding API on Redis or PostgreSQL, to compare speed, correctness and crash recovery under load. I built the Redis Streams worker that archives bids into SQL.',
+    tags: ['Redis', 'PostgreSQL', 'FastAPI', 'React', 'Docker'],
+    note: 'Team project · private repo',
+    color: 'mint',
+    emoji: '🔨',
+  },
+  {
+    name: 'College Website Rebuild',
+    when: '2026',
+    blurb: 'Rebuilding the public website for the Canadian College of Technology and Business (CCTB) as part of my IT internship: a fresh, modern, mobile-friendly site built page by page with React, TypeScript and Lovable.',
+    tags: ['React', 'TypeScript', 'Tailwind', 'Lovable'],
+    note: 'Work project · private for now',
+    color: 'blue',
+    emoji: '🏫',
+  },
+  {
     name: 'Workout Tracker',
     when: '2026',
     blurb: 'Full-stack web app for logging gym workouts and cardio. Daily and weekly stats, an interactive calendar, and a weekly schedule planner.',
     tags: ['Python', 'Flask', 'MySQL', 'JavaScript'],
-    link: 'https://github.com/juliakasperek/workout_tracker',
     color: 'pink',
     emoji: '🏋️‍♀️',
   },
@@ -190,23 +209,6 @@ export const projects: Project[] = [
     link: 'https://github.com/juliakasperek/Spin-Solve',
     color: 'yellow',
     emoji: '🎡',
-  },
-  {
-    name: 'This Portfolio',
-    when: '2026',
-    blurb: 'Rebuilt from plain HTML into a React + TypeScript app with Vite, Tailwind CSS, and Motion — typed content, scroll animations, and draggable bits.',
-    tags: ['React', 'TypeScript', 'Tailwind', 'Vite'],
-    link: 'https://github.com/juliakasperek/Portfolio',
-    color: 'blue',
-    emoji: '✨',
-  },
-  {
-    name: 'Virtual Pet Game',
-    when: 'Spring 2024',
-    blurb: 'A GUI virtual pet simulator built in a team with Java and JavaFX, applying modular design, encapsulation, and Git-based version control.',
-    tags: ['Java', 'JavaFX', 'Git', 'OOP'],
-    color: 'mint',
-    emoji: '🐾',
   },
 ]
 
@@ -221,6 +223,11 @@ export const skills = [
   { name: 'CSS', icon: img('css3.svg') },
   { name: 'MySQL', icon: img('mysql.svg') },
   { name: 'PostgreSQL', icon: img('postgresql.svg') },
+  { name: 'Redis', icon: img('redis.svg') },
+  { name: 'FastAPI', icon: img('fastapi.svg') },
+  { name: 'Flask', icon: img('flask.svg') },
+  { name: 'Qt', icon: img('qt.svg') },
+  { name: 'Docker', icon: img('docker.svg') },
   { name: 'Supabase', icon: img('supabase.svg') },
   { name: 'Git', icon: img('git.svg') },
   { name: 'GitHub', icon: img('github.svg') },

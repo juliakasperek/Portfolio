@@ -50,7 +50,7 @@ export default function Projects() {
                   View on GitHub <span aria-hidden className="transition-transform group-hover:translate-x-1">↗</span>
                 </a>
               ) : (
-                <p className="mt-6 font-mono text-sm text-ink-soft">Team project · code not public</p>
+                <p className="mt-6 font-mono text-sm text-ink-soft">{p.note ?? 'Private repo · code available on request'}</p>
               )}
             </div>
           </motion.article>
