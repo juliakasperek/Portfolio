@@ -56,7 +56,7 @@ function PhotoDeck() {
         </AnimatePresence>
       </div>
 
-      <div className="mt-8 flex items-center gap-3">
+      <div className="mt-8 flex items-center gap-3 print:[&>button]:invisible">
         <button onClick={prev} aria-label="Previous photo" className="grid h-12 w-12 shrink-0 place-items-center rounded-full border-[3px] border-ink bg-paper text-xl shadow-pop-sm transition-transform hover:-translate-y-0.5 active:translate-y-0.5">
           ←
         </button>
@@ -67,7 +67,7 @@ function PhotoDeck() {
           →
         </button>
       </div>
-      <p className="mt-2 text-center font-mono text-xs text-ink-soft">psst — you can swipe the photos</p>
+      <p className="mt-2 text-center font-mono text-xs text-ink-soft print:hidden">psst — you can swipe the photos</p>
     </div>
   )
 }
@@ -127,7 +127,7 @@ export default function About() {
         </motion.div>
       </div>
 
-      <div className="mt-24">
+      <div className="mt-24 print:mt-12 print:break-before-page print:break-inside-avoid">
         <h3 className="mb-10 text-center font-display text-3xl font-extrabold sm:text-4xl">
           When I'm not coding <span className="inline-block animate-wiggle">📸</span>
         </h3>

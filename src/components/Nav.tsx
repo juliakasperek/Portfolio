@@ -26,7 +26,7 @@ export default function Nav() {
   }, [])
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
+    <header className="print:hidden fixed inset-x-0 top-0 z-50 px-4 pt-4">
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border-[3px] border-ink bg-paper/90 py-2 pr-2 pl-3 shadow-pop backdrop-blur">
         <a href="#home" className="group flex items-center gap-2" onClick={() => setOpen(false)}>
           <span className="grid h-10 w-10 place-items-center rounded-full border-2 border-ink bg-pink font-mono text-sm font-bold transition-transform group-hover:rotate-12">

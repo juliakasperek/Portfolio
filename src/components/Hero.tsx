@@ -129,7 +129,7 @@ export default function Hero() {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1, y: [0, 8, 0] }}
         transition={{ opacity: { delay: 1.2 }, y: { repeat: Infinity, duration: 1.6 } }}
-        className="absolute bottom-6 left-1/2 hidden h-12 w-12 -translate-x-1/2 place-items-center rounded-full border-[3px] border-ink bg-paper text-xl md:grid"
+        className="print:!hidden absolute bottom-6 left-1/2 hidden h-12 w-12 -translate-x-1/2 place-items-center rounded-full border-[3px] border-ink bg-paper text-xl md:grid"
       >
         ↓
       </motion.a>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { experience } from '../data'
 import SectionTitle from './SectionTitle'
@@ -7,6 +7,23 @@ const accents = ['bg-pink', 'bg-yellow', 'bg-blue', 'bg-mint']
 
 export default function Experience() {
   const [open, setOpen] = useState(0)
+  // When someone prints or saves as PDF, show every job's details, not just the open one.
+  // Adding ?pdf to the address also opens them all (used when making the PDF file).
+  const [printing, setPrinting] = useState(() => new URLSearchParams(window.location.search).has('pdf'))
+  useEffect(() => {
+    const on = () => setPrinting(true)
+    const off = () => setPrinting(new URLSearchParams(window.location.search).has('pdf'))
+    const media = window.matchMedia('print')
+    const onChange = (e: MediaQueryListEvent) => (e.matches ? on() : off())
+    window.addEventListener('beforeprint', on)
+    window.addEventListener('afterprint', off)
+    media.addEventListener('change', onChange)
+    return () => {
+      window.removeEventListener('beforeprint', on)
+      window.removeEventListener('afterprint', off)
+      media.removeEventListener('change', onChange)
+    }
+  }, [])
 
   return (
     <section id="experience" className="mx-auto max-w-6xl px-5 py-24">
@@ -14,7 +31,7 @@ export default function Experience() {
 
       <ul className="space-y-5">
         {experience.map((job, i) => {
-          const isOpen = open === i
+          const isOpen = printing || open === i
           const panelId = `job-${i}`
           return (
             <motion.li

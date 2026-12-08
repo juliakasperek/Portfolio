@@ -73,3 +73,20 @@
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Printing / saving as PDF */
+@media print {
+  /* wide pages, so the PDF uses the desktop layout */
+  @page { size: 1280px 1810px; margin: 0; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* scroll-in animations start hidden or shifted; show everything in place */
+  [style*="opacity"] { opacity: 1 !important; }
+  [style*="transform"] { transform: none !important; }
+  /* don't split a card across two pages */
+  .card, article, li { break-inside: avoid; }
+  section { padding-top: 3.5rem !important; padding-bottom: 3.5rem !important; }
+  /* start each main section on a fresh page so headings never sit alone at the bottom */
+  #experience, #projects, #skills { break-before: page; }
+  /* the top section fills the whole screen online; in the PDF it only needs its own height */
+  #home { min-height: 0 !important; padding-top: 4rem !important; }
+}

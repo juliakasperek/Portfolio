@@ -18,7 +18,7 @@ export default function Skills() {
 
       <div ref={board} className="card relative bg-paper/60 p-6 sm:p-10">
         {canDrag && (
-          <p className="absolute -top-4 right-6 rotate-3 rounded-full border-2 border-ink bg-yellow px-3 py-1 font-mono text-xs font-bold">
+          <p className="print:hidden absolute -top-4 right-6 rotate-3 rounded-full border-2 border-ink bg-yellow px-3 py-1 font-mono text-xs font-bold">
             go on, drag them ✋
           </p>
         )}
