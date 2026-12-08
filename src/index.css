@@ -1,23 +1,26 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #FFF4E8;
-  --color-paper: #FFFFFF;
-  --color-ink: #1A1027;
-  --color-ink-soft: #4A3F57;
-  --color-pink: #FF4FA0;
-  --color-blush: #FFC2DD;
-  --color-yellow: #FFD23F;
-  --color-blue: #5B7CFF;
-  --color-mint: #3DDC97;
+  /* dusty-rose editorial palette */
+  --color-cream: #F6ECEF;   /* page background */
+  --color-paper: #FFFBFC;   /* cards */
+  --color-ink: #2B2327;     /* text */
+  --color-ink-soft: #6E5C64;
+  --color-rose: #D294AB;    /* main accent */
+  --color-blush: #F1D9E1;
+  --color-petal: #E7C4D1;
+  --color-mauve: #8C5A70;   /* dark accent, used for highlighted words */
+  --color-stone: #D8CBCF;
 
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Oswald", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "DM Sans", ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-pop: 6px 6px 0 0 var(--color-ink);
-  --shadow-pop-sm: 3px 3px 0 0 var(--color-ink);
-  --shadow-pop-lg: 10px 10px 0 0 var(--color-ink);
+  /* soft shadows instead of the old hard offset ones */
+  --shadow-pop: 0 14px 34px -16px rgb(43 35 39 / 0.28);
+  --shadow-pop-sm: 0 6px 16px -8px rgb(43 35 39 / 0.25);
+  --shadow-pop-lg: 0 26px 60px -24px rgb(43 35 39 / 0.38);
 
   --animate-marquee: marquee 28s linear infinite;
   --animate-spin-slow: spin 14s linear infinite;
@@ -40,30 +43,40 @@
   }
   body {
     @apply bg-cream text-ink font-sans antialiased;
-    /* subtle dotted paper texture */
-    background-image: radial-gradient(color-mix(in srgb, var(--color-ink) 12%, transparent) 1px, transparent 1px);
-    background-size: 22px 22px;
+    /* very soft rose glow at the top of the page */
+    background-image: radial-gradient(60rem 40rem at 85% -10%, color-mix(in srgb, var(--color-petal) 55%, transparent), transparent 70%);
+    background-repeat: no-repeat;
   }
   ::selection {
-    @apply bg-pink text-ink;
+    @apply bg-rose text-ink;
   }
   :focus-visible {
-    outline: 3px solid var(--color-blue);
+    outline: 3px solid var(--color-mauve);
     outline-offset: 3px;
     border-radius: 6px;
   }
 }
 
 @utility card {
-  @apply rounded-3xl border-[3px] border-ink bg-paper shadow-pop;
+  @apply rounded-md border border-ink/10 bg-paper shadow-pop;
 }
 
 @utility pill {
-  @apply inline-flex items-center gap-1.5 rounded-full border-2 border-ink px-3 py-1 text-sm font-semibold;
+  @apply inline-flex items-center gap-1.5 rounded-full border border-ink/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em];
 }
 
 @utility btn {
-  @apply inline-flex items-center gap-2 rounded-full border-[3px] border-ink px-6 py-3 font-display text-lg font-bold shadow-pop transition-[transform,box-shadow] duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop-lg active:translate-x-1 active:translate-y-1 active:shadow-none;
+  @apply inline-flex items-center gap-2 rounded-full border border-ink px-7 py-3 font-display text-base font-medium uppercase tracking-[0.18em] transition-colors duration-200 hover:bg-ink hover:text-cream;
+}
+
+/* big condensed uppercase headings, like an editorial magazine */
+@utility headline {
+  @apply font-display font-bold uppercase leading-[0.92] tracking-tight;
+}
+
+/* elegant italic serif for one or two words inside a headline */
+@utility flourish {
+  @apply font-serif font-normal normal-case italic tracking-normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
