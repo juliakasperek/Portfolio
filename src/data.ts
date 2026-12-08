@@ -17,14 +17,14 @@ export const profile = {
   bio: "I'm a fourth year Computer Science student at Western University with a Minor in Software Engineering. I build software applications, lead team projects, and develop data-driven solutions — and I care about writing clean, purposeful code.",
   about: [
     'Pursuing an Honours Specialization in Computer Science at Western University has pushed me to think critically, collaborate across teams, and build things that actually work. I love the moment when something you coded comes to life and someone finds it genuinely useful. I\'ve applied that mindset both in the classroom and in a real work environment as a Project Coordinator, where I learned how much communication and organization matter in technical work.',
-    "Outside of school I'm fluent in English and Polish, have a habit of booking flights whenever I can, and spend most of my free time in the gym. I genuinely enjoy being challenged — whether that's a hard problem to debug, a new country to navigate, or a personal best to hit.",
+    "Outside of school I'm fluent in English and Polish, love to travel whenever I can, and spend most of my free time in the gym. I genuinely enjoy being challenged — whether that's a hard problem to debug, a new country to navigate, or a personal best to hit.",
   ],
 }
 
 export const funFacts = [
   { emoji: '🇵🇱', label: 'Born in Poland' },
   { emoji: '🗣️', label: 'English + Polish' },
-  { emoji: '✈️', label: 'Chronic flight booker' },
+  { emoji: '✈️', label: 'Loves to travel' },
   { emoji: '🏋️‍♀️', label: 'Gym regular' },
 ]
 
