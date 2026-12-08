@@ -11,6 +11,7 @@
   --color-petal: #E7C4D1;
   --color-mauve: #8C5A70;   /* dark accent, used for highlighted words */
   --color-stone: #D8CBCF;
+  --color-sun: #F6D365;     /* warm yellow, used for the "Now" badges */
 
   --font-display: "Oswald", "Arial Narrow", ui-sans-serif, sans-serif;
   --font-serif: "Playfair Display", Georgia, serif;

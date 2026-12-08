@@ -54,7 +54,10 @@ export default function Experience() {
                 <span className="min-w-0 flex-1">
                   <span className="flex flex-wrap items-center gap-2">
                     <span className="headline text-2xl">{job.title}</span>
-                    {job.current && <span className="pill bg-stone py-0.5 text-xs">Now</span>}
+                    {job.current && <span className="pill border-sun bg-sun py-0.5 font-bold text-ink shadow-pop-sm">
+                        <span aria-hidden className="h-1.5 w-1.5 animate-pulse rounded-full bg-ink" />
+                        Now
+                      </span>}
                   </span>
                   <span className="mt-1 block font-semibold text-ink-soft">
                     {job.org} · {job.where}
